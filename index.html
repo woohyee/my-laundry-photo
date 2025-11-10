@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery - 나만의 사진 갤러리</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 Photo Gallery</h1>
+            <p class="subtitle">일상의 순간을 담아보세요</p>
+        </header>
+
+        <!-- 업로드 섹션 -->
+        <section class="upload-section">
+            <div class="upload-form">
+                <h2>사진 업로드</h2>
+                <form id="photoForm">
+                    <div class="form-group">
+                        <label for="photoTitle">제목</label>
+                        <input type="text" id="photoTitle" placeholder="사진 제목을 입력하세요">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoCategory">카테고리</label>
+                        <select id="photoCategory">
+                            <option value="all">전체</option>
+                            <option value="nature">자연</option>
+                            <option value="landscape">경치</option>
+                            <option value="daily">일상</option>
+                            <option value="food">음식</option>
+                            <option value="travel">여행</option>
+                            <option value="pet">반려동물</option>
+                            <option value="other">기타</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoDate">촬영일</label>
+                        <input type="date" id="photoDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoTags">태그</label>
+                        <input type="text" id="photoTags" placeholder="태그를 쉼표(,)로 구분하여 입력 (예: 산, 하늘, 일몰)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoDescription">설명</label>
+                        <textarea id="photoDescription" rows="3" placeholder="사진에 대한 설명을 입력하세요"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoUpload">사진 업로드 *</label>
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="photoUpload" accept="image/*" multiple hidden>
+                            <div class="upload-prompt">
+                                <span class="upload-icon">📷</span>
+                                <p>클릭하거나 드래그하여 사진 업로드</p>
+                                <small>JPG, PNG, GIF (최대 10MB)</small>
+                            </div>
+                        </div>
+                        <div id="previewArea" class="preview-area"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">업로드</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 검색 및 필터 섹션 -->
+        <section class="filter-section">
+            <h2>사진 검색 및 필터</h2>
+            <div class="filter-controls">
+                <input type="text" id="searchInput" placeholder="제목, 태그로 검색">
+                <select id="categoryFilter">
+                    <option value="all">전체 카테고리</option>
+                    <option value="nature">자연</option>
+                    <option value="landscape">경치</option>
+                    <option value="daily">일상</option>
+                    <option value="food">음식</option>
+                    <option value="travel">여행</option>
+                    <option value="pet">반려동물</option>
+                    <option value="other">기타</option>
+                </select>
+                <input type="date" id="filterDate" placeholder="날짜 필터">
+                <button id="clearFilter" class="btn btn-secondary">필터 초기화</button>
+            </div>
+            <div class="stats">
+                <span>전체 사진: <strong id="totalPhotos">0</strong>개</span>
+                <span>표시된 사진: <strong id="filteredPhotos">0</strong>개</span>
+            </div>
+        </section>
+
+        <!-- 갤러리 섹션 -->
+        <section class="gallery-section">
+            <h2>갤러리</h2>
+            <div class="view-options">
+                <button id="gridView" class="view-btn active">그리드 뷰</button>
+                <button id="listView" class="view-btn">리스트 뷰</button>
+            </div>
+            <div id="gallery" class="gallery-grid">
+                <!-- 사진들이 동적으로 추가됩니다 -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <p>아직 업로드된 사진이 없습니다</p>
+                <small>위 양식을 사용하여 첫 번째 사진을 업로드해보세요</small>
+            </div>
+        </section>
+    </div>
+
+    <!-- 모달 (사진 확대 보기) -->
+    <div id="photoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-image-container">
+                <button class="nav-btn prev-btn" id="prevPhoto">‹</button>
+                <img id="modalImage" src="" alt="확대 이미지">
+                <button class="nav-btn next-btn" id="nextPhoto">›</button>
+            </div>
+            <div class="modal-info">
+                <h3 id="modalTitle"></h3>
+                <p class="modal-category"><span id="modalCategory"></span></p>
+                <p><strong>촬영일:</strong> <span id="modalDate"></span></p>
+                <p><strong>태그:</strong> <span id="modalTags"></span></p>
+                <p id="modalDescriptionContainer"><strong>설명:</strong> <span id="modalDescription"></span></p>
+                <div class="modal-actions">
+                    <button id="deletePhoto" class="btn btn-danger">삭제</button>
+                    <button id="downloadPhoto" class="btn btn-secondary">다운로드</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
